@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, CalendarDays, Check, MapPin, Ticket, Users } from 'lucide-react'
+import { saveOrder } from '../data/orders'
 
 const ticketPrice = 50000
 
@@ -12,8 +13,9 @@ function getToday() {
 }
 
 export default function TicketBooking({ onBack }) {
-  const [ticketCount, setTicketCount] = useState(1)
+  const [ticketCount, setTicketCount] = useState('1')
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -21,6 +23,25 @@ export default function TicketBooking({ onBack }) {
 
   function handleSubmit(event) {
     event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const count = Number(formData.get('ticketCount'))
+
+    try {
+      saveOrder({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        name: String(formData.get('name')).trim(),
+        email: String(formData.get('email')).trim(),
+        visitDate: String(formData.get('date')),
+        ticketCount: count,
+        totalPrice: ticketPrice * count,
+        createdAt: new Date().toISOString(),
+      })
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Pesanan tidak dapat disimpan.')
+      return
+    }
+
     setSubmitted(true)
   }
 
@@ -58,14 +79,19 @@ export default function TicketBooking({ onBack }) {
                   <input name="name" type="text" placeholder="Masukkan nama lengkap" required />
                 </label>
                 <label>
+                  Email pemesan
+                  <input name="email" type="email" placeholder="nama@email.com" required />
+                </label>
+                <label>
                   Tanggal kunjungan
                   <span className="input-with-icon"><CalendarDays size={18} /><input name="date" type="date" min={getToday()} required /></span>
                 </label>
                 <label>
                   Jumlah tiket
-                  <span className="input-with-icon"><Users size={18} /><select value={ticketCount} onChange={(event) => setTicketCount(Number(event.target.value))}>{[1, 2, 3, 4, 5].map(count => <option key={count} value={count}>{count} tiket</option>)}</select></span>
+                  <span className="input-with-icon"><Users size={18} /><input name="ticketCount" type="number" min="1" step="1" value={ticketCount} onChange={(event) => setTicketCount(event.target.value)} required /></span>
                 </label>
                 <button className="primary-button booking-submit" type="submit">Konfirmasi Pesanan <Ticket size={17} /></button>
+                {submitError && <p className="booking-error" role="alert">{submitError}</p>}
               </form>
             </>
           )}
@@ -78,7 +104,7 @@ export default function TicketBooking({ onBack }) {
             <h2>Candi Borobudur</h2>
             <p><MapPin size={16} /> Magelang, Jawa Tengah</p>
             <div className="summary-price"><span>Harga tiket</span><strong>Rp{ticketPrice.toLocaleString('id-ID')} <small>/ orang</small></strong></div>
-            <div className="summary-price total-price"><span>Total</span><strong>Rp{(ticketPrice * ticketCount).toLocaleString('id-ID')}</strong></div>
+            <div className="summary-price total-price"><span>Total</span><strong>Rp{(ticketPrice * Number(ticketCount || 0)).toLocaleString('id-ID')}</strong></div>
           </div>
         </aside>
       </div>

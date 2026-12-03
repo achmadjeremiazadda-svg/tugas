@@ -1,0 +1,247 @@
+/* Membagi halaman login menjadi area formulir dan area visual. */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(0, 1fr);
+  background: #fff;
+}
+
+/* Menata kolom formulir agar tetap berada di tengah area kiri. */
+.login-panel {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px clamp(28px, 7vw, 100px);
+}
+
+/* Menampilkan identitas Jelajah Jateng di bagian atas. */
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  color: var(--navy);
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.login-brand strong { font-weight: 700; }
+
+.login-brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: var(--blue);
+}
+
+/* Memberi batas lebar konten formulir dan memusatkannya. */
+.login-card {
+  width: min(100%, 430px);
+  margin: 56px auto;
+}
+
+.login-card h1 {
+  margin: 10px 0;
+  font-size: clamp(32px, 4vw, 42px);
+  letter-spacing: -1.8px;
+}
+
+.login-description {
+  margin: 0 0 30px;
+  line-height: 1.7;
+}
+
+/* Menyusun kotak akun demo pengunjung dan admin. */
+.login-demo-accounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Menampilkan email dan kata sandi contoh yang dapat digunakan untuk mencoba. */
+.login-demo-account {
+  display: grid;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 13px;
+}
+
+.login-demo-account strong { margin-bottom: 2px; }
+.login-demo-account code { color: var(--navy); font-family: inherit; font-weight: 700; }
+
+/* Menyusun label dan kolom input dalam satu alur vertikal. */
+.login-form {
+  display: grid;
+  gap: 10px;
+}
+
+.login-form > label {
+  margin-top: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Menempatkan ikon dan input bersama dalam satu bidang. */
+.login-input-wrap {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  border: 1px solid #d7e0eb;
+  border-radius: 8px;
+  color: #94a3b8;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-input-wrap:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+.login-input-wrap > input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--navy);
+  background: transparent;
+  font: inherit;
+}
+
+.login-input-wrap > input::placeholder { color: #a0aec0; }
+
+/* Tombol untuk menampilkan atau menyembunyikan kata sandi. */
+.password-toggle {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  color: #64748b;
+  background: transparent;
+}
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 7px 0 12px;
+  font-size: 13px;
+}
+
+.remember-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.remember-option input { accent-color: var(--blue); }
+.login-help { color: var(--gray); }
+
+/* Tombol utama untuk mengirim formulir login. */
+.login-submit {
+  min-height: 50px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.login-submit:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.login-notice {
+  margin: 5px 0 0;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-back {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-copyright {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Panel foto dan teks pengantar di sisi kanan halaman. */
+.login-visual {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(32px, 6vw, 80px);
+  background:
+    linear-gradient(0deg, rgba(8,20,38,.78), rgba(8,20,38,.08) 80%),
+    url("/candi.jpg") center / cover no-repeat;
+}
+
+.login-visual-content {
+  max-width: 520px;
+  color: #e2e8f0;
+}
+
+.login-visual-content > span {
+  color: #bfdbfe;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.login-visual-content h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.login-visual-content p {
+  max-width: 440px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* Menyederhanakan halaman login untuk layar tablet dan ponsel. */
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-panel {
+    min-height: 100vh;
+    padding: 24px clamp(20px, 7vw, 56px);
+  }
+  .login-card { margin: 56px auto; }
+  .login-visual { display: none; }
+}
+
+@media (max-width: 480px) {
+  .login-card { margin: 42px auto; }
+  .login-card h1 { font-size: 34px; }
+  .login-demo-accounts { grid-template-columns: 1fr; }
+}

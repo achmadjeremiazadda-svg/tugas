@@ -1,5 +1,7 @@
+/* Mengimpor font DM Sans dan Manrope dari Google Fonts. */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap');
 
+/* Variabel warna global yang digunakan berulang di seluruh halaman. */
 :root {
   --blue: #2563eb;
   --navy: #10213a;
@@ -8,33 +10,55 @@
   --soft: #f5f8fc;
 }
 
+/* Perhitungan ukuran elemen mencakup padding dan border secara konsisten. */
 * { box-sizing: border-box; }
+
+/* Mengaktifkan perpindahan halaman yang halus untuk anchor navigation. */
 html { scroll-behavior: smooth; }
+
+/* Mengatur margin, font dasar, warna teks, dan latar belakang halaman. */
 body {
   margin: 0;
   font-family: "DM Sans", sans-serif;
   color: var(--gray);
-  background: transparent;
+  background: var(--soft);
   isolation: isolate;
 }
+
+/* Menjaga foto Candi tetap memenuhi latar seluruh halaman saat digulir. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("/candi.jpg") center / cover no-repeat;
+  background:
+    linear-gradient(rgba(245,248,252,.24), rgba(245,248,252,.34)),
+    url("/candi.jpg") center / cover no-repeat;
 }
+
+/* Memastikan tombol dan tautan menggunakan font utama. */
 button, a { font-family: inherit; }
+
+/* Mengubah kursor menjadi pointer untuk seluruh tombol. */
 button { cursor: pointer; }
+
+/* Menghapus garis bawah bawaan dan mempertahankan warna teks tautan. */
 a { color: inherit; text-decoration: none; }
+
+/* Membuat gambar mengisi wadahnya dengan pemotongan proporsional. */
 img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* Menyamakan warna dan jenis huruf judul. */
 h1, h2, h3 {
   margin-top: 0;
   color: var(--navy);
   font-family: "Manrope", sans-serif;
 }
+
+/* Membatasi lebar konten dan menempatkannya di tengah halaman. */
 .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
 
+/* Navbar utama yang tetap menempel di bagian atas saat halaman digulir. */
 .navbar {
   height: 74px;
   position: sticky;
@@ -44,7 +68,11 @@ h1, h2, h3 {
   border-bottom: 1px solid rgba(231,237,244,.9);
   backdrop-filter: blur(12px);
 }
+
+/* Mengatur tata letak horizontal isi navbar. */
 .nav-content { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+/* Identitas merek beserta ikon dan tipografinya. */
 .brand {
   display: flex;
   align-items: center;
@@ -54,9 +82,26 @@ h1, h2, h3 {
   font-size: 18px;
   font-weight: 700;
 }
+
+/* Mengatur warna ikon pada merek. */
 .brand svg { color: var(--blue); }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+.brand-accent { color: var(--blue); }
+
+/* Menata tautan navigasi secara horizontal. */
 .nav-links { display: flex; align-items: center; gap: 34px; font-size: 14px; font-weight: 600; }
+
+/* Menambahkan ruang vertikal pada setiap tautan. */
 .nav-links a { position: relative; padding: 27px 0; }
+
+/* Membuat garis animasi di bawah tautan saat hover. */
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -67,32 +112,53 @@ h1, h2, h3 {
   background: var(--blue);
   transition: .2s ease;
 }
+
+/* Mengubah warna teks tautan saat pointer berada di atasnya. */
 .nav-links a:hover { color: var(--navy); }
+
+/* Memperluas garis bawah hingga mencakup lebar tautan. */
 .nav-links a:hover::after { width: 100%; }
+
+/* Menyesuaikan tombol keluar agar serasi dengan tautan navigasi. */
+.nav-links .logout-link { min-height: 36px; padding: 0 12px; font-size: 13px; }
+
+/* Tombol menu untuk tampilan mobile, disembunyikan pada desktop. */
 .menu-button { display: none; border: 0; background: transparent; color: var(--navy); }
 
+/* Area konten utama tanpa latar khusus agar latar global terlihat. */
 main { background: transparent; }
+
+/* Bagian hero memanfaatkan hampir seluruh tinggi layar. */
 .hero {
   min-height: calc(100vh - 74px);
   min-height: calc(100svh - 74px);
   position: relative;
   display: flex;
-  background: transparent;
+  overflow: hidden;
+  background: #10213a;
 }
+
+/* Menampilkan foto Candi sebagai latar khusus untuk bagian hero. */
 .hero-image {
   position: absolute;
   inset: 0;
   height: 100%;
   overflow: hidden;
+  background: url("/candi.jpg") center 48% / cover no-repeat;
 }
+
+/* Memberi gradasi gelap pada foto agar teks hero tetap jelas terbaca. */
 .hero-image::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8,20,38,.78) 0%, rgba(8,20,38,.48) 48%, rgba(8,20,38,.12) 100%),
-    linear-gradient(0deg, rgba(8,20,38,.34), transparent 45%);
+  background:
+    linear-gradient(90deg, rgba(8,20,38,.88) 0%, rgba(8,20,38,.64) 44%, rgba(8,20,38,.16) 100%),
+    linear-gradient(0deg, rgba(8,20,38,.52), transparent 52%);
   pointer-events: none;
 }
+
+/* Badge informasi kecil di sudut kanan atas gambar hero. */
 .image-badge {
   position: absolute;
   right: 24px;
@@ -103,14 +169,17 @@ main { background: transparent; }
   gap: 9px;
   color: var(--navy);
   background: rgba(255,255,255,.94);
-  border-radius: 8px;
-  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 12px;
+  padding: 12px 15px;
   font-size: 11px;
   line-height: 1.15;
   box-shadow: 0 12px 30px rgba(15,33,58,.12);
 }
 .image-badge svg { color: var(--blue); }
 .image-badge strong { font-size: 13px; }
+
+/* Keterangan lokasi pada sudut kiri bawah gambar hero. */
 .image-caption {
   position: absolute;
   left: 24px;
@@ -121,14 +190,16 @@ main { background: transparent; }
   gap: 10px;
   background: rgba(255,255,255,.94);
   border-left: 3px solid var(--blue);
-  border-radius: 4px;
-  padding: 12px 15px;
+  border-radius: 10px;
+  padding: 13px 16px;
+  box-shadow: 0 12px 30px rgba(15,33,58,.12);
 }
 .image-caption > span { color: #94a3b8; font-size: 11px; }
 .image-caption div { display: flex; flex-direction: column; }
 .image-caption small { font-size: 10px; }
 .image-caption strong { color: var(--navy); font-size: 14px; }
 
+/* Wadah konten hero yang memosisikan teks di bagian kiri tengah. */
 .hero-content {
   position: relative;
   z-index: 3;
@@ -138,17 +209,20 @@ main { background: transparent; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   padding: 55px 0;
 }
+
+/* Panel kaca yang membungkus teks dan aksi utama pada hero. */
 .hero-panel {
-  width: min(590px, 100%);
-  padding: 34px;
+  width: min(720px, 100%);
+  padding: clamp(26px, 4vw, 42px);
   border: 1px solid rgba(255,255,255,.2);
-  border-radius: 16px;
-  background: rgba(8,20,38,.58);
-  box-shadow: 0 24px 60px rgba(8,20,38,.18);
-  backdrop-filter: blur(9px);
+  border-radius: 22px;
+  background: rgba(8,20,38,.65);
+  box-shadow: 0 28px 80px rgba(8,20,38,.3);
+  backdrop-filter: blur(14px);
+  text-align: center;
 }
 .tag, .eyebrow {
   color: #bfdbfe;
@@ -157,19 +231,31 @@ main { background: transparent; }
   letter-spacing: 1.6px;
   text-transform: uppercase;
 }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid rgba(191,219,254,.24);
+  border-radius: 30px;
+  background: rgba(147,197,253,.12);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  justify-content: center;
+}
 .eyebrow { color: var(--blue); }
 .hero h1 {
-  margin: 13px 0 10px;
-  font-size: clamp(48px, 5.2vw, 74px);
-  line-height: .98;
-  letter-spacing: -4px;
+  margin: 20px 0 14px;
+  font-size: clamp(42px, 4.6vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -3px;
   color: #fff;
 }
 .hero h1 span { color: #93c5fd; }
-.location { display: flex; align-items: center; gap: 7px; margin: 0 0 18px; color: #e2e8f0; }
+.location { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 18px; color: #e2e8f0; font-size: 14px; }
 .location svg { color: #93c5fd; }
-.description { max-width: 460px; line-height: 1.75; margin: 0 0 24px; color: #e2e8f0; }
-.hero-actions { display: flex; gap: 10px; }
+.description { max-width: 480px; line-height: 1.8; margin: 0 auto 28px; color: #d7e2ee; font-size: 16px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .primary-button, .outline-button {
   min-height: 50px;
   border-radius: 7px;
@@ -195,11 +281,15 @@ main { background: transparent; }
 .primary-button:active, .outline-button:active { transform: scale(.98); }
 .outline-button { border: 1px solid #d4deea; color: var(--navy); background: #fff; }
 .outline-button:hover { border-color: var(--blue); color: var(--blue); }
+.hero-actions .outline-button { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.95); }
 .hero-rating {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  margin-top: 30px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.18);
 }
 .rating-icon {
   width: 38px;
@@ -211,19 +301,23 @@ main { background: transparent; }
   background: #fff;
   border: 1px solid var(--line);
 }
-.hero-rating div:last-child { display: flex; flex-direction: column; }
+.hero-rating div:last-child { display: flex; flex-direction: column; align-items: center; }
 .hero-rating strong { color: #fff; }
 .hero-rating span { font-size: 11px; color: #e2e8f0; }
 
+/* Bagian informasi utama dengan latar kaca dan bayangan lembut. */
 .info-section {
-  margin: 52px auto;
-  padding: 42px;
-  border: 1px solid rgba(255,255,255,.65);
-  border-radius: 16px;
-  background: rgba(255,255,255,.86);
-  box-shadow: 0 18px 50px rgba(15,33,58,.08);
-  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 4;
+  margin: 34px auto 54px;
+  padding: clamp(26px, 4vw, 46px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 22px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 24px 70px rgba(15,33,58,.14);
 }
+
+/* Judul dan deskripsi bagian diletakkan secara terpisah pada satu baris. */
 .section-heading {
   display: flex;
   align-items: end;
@@ -231,48 +325,106 @@ main { background: transparent; }
   gap: 40px;
   margin-bottom: 34px;
 }
+
+/* Mengatur ukuran dan jarak judul utama setiap bagian. */
 .section-heading h2, .highlight-content h2 {
   margin: 9px 0 0;
   font-size: clamp(30px, 3vw, 43px);
   line-height: 1.12;
   letter-spacing: -2.4px;
 }
+
+/* Membatasi lebar deskripsi bagian agar tetap mudah dibaca. */
 .section-heading > p { max-width: 470px; line-height: 1.75; margin: 0; }
+
+/* Menampilkan kartu fitur dalam tiga kolom. */
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* Kartu fitur dengan batas tipis dan efek interaksi saat diarahkan pointer. */
 .feature-card {
-  min-height: 190px;
+  min-height: 200px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 24px;
   display: flex;
   flex-direction: column;
-  transition: .22s ease;
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(248,251,255,.9));
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
+
+/* Mengangkat kartu dan menampilkan bayangan saat hover. */
 .feature-card:hover {
   transform: translateY(-6px);
   border-color: #a7c7f8;
   box-shadow: 0 16px 34px rgba(15,33,58,.08);
 }
-.feature-card svg { color: var(--blue); margin-bottom: 24px; }
-.feature-card span, .feature-card small { font-size: 13px; }
-.feature-card strong { color: var(--navy); font-size: 20px; margin: 4px 0; }
 
-.highlight-section { background: transparent; padding: 44px 0; }
+/* Mengatur jarak dan warna ikon pada kartu fitur. */
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 13px;
+  background: #eff6ff;
+  color: var(--blue);
+}
+.feature-icon svg { width: 21px; height: 21px; }
+
+/* Menyamakan ukuran teks penjelasan dan label kartu fitur. */
+.feature-card span, .feature-card small { font-size: 13px; }
+
+/* Menonjolkan nilai atau judul utama pada kartu fitur. */
+.feature-card strong { color: var(--navy); font-size: 21px; margin: 5px 0; }
+
+/* Bagian sorotan berisi gambar dan daftar penjelasan. */
+.highlight-section { background: transparent; padding: 22px 0 76px; }
+
+/* Membagi bagian sorotan menjadi kolom gambar dan konten. */
 .highlight-grid {
   display: grid;
-  grid-template-columns: 52% 48%;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   align-items: center;
-  padding: 28px;
-  border: 1px solid rgba(255,255,255,.65);
-  border-radius: 16px;
-  background: rgba(255,255,255,.86);
-  box-shadow: 0 18px 50px rgba(15,33,58,.08);
-  backdrop-filter: blur(8px);
+  gap: clamp(26px, 5vw, 64px);
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 22px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 24px 70px rgba(15,33,58,.1);
 }
-.highlight-image { height: 430px; }
-.highlight-image img { border-radius: 10px 10px 42px 10px; }
-.highlight-content { padding-left: 58px; }
+
+/* Mengatur gambar sorotan dan label yang mengambang di atasnya. */
+.highlight-image { height: 430px; position: relative; }
+
+.highlight-image img { border-radius: 16px 16px 52px 16px; }
+
+.highlight-image-label {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 11px;
+  background: rgba(255,255,255,.95);
+  color: var(--blue);
+  box-shadow: 0 12px 30px rgba(15,33,58,.16);
+}
+
+.highlight-image-label span { display: grid; gap: 2px; }
+.highlight-image-label small { color: var(--gray); font-size: 10px; }
+.highlight-image-label strong { color: var(--navy); font-size: 13px; }
+
+/* Memberi jarak konten teks dari sisi gambar. */
+.highlight-content { padding-left: 0; }
+
+/* Menghapus gaya daftar bawaan untuk daftar sorotan. */
 .highlight-content ul { list-style: none; margin: 26px 0 0; padding: 0; }
+
+/* Setiap item sorotan ditata dalam satu baris dengan garis pemisah. */
 .highlight-content li {
   height: 62px;
   border-bottom: 1px solid var(--line);
@@ -282,57 +434,153 @@ main { background: transparent; }
   color: var(--navy);
   font-weight: 700;
 }
+
+/* Mengatur lebar dan warna nomor urut item sorotan. */
 .highlight-content li span {
   color: #94a3b8;
   font-size: 12px;
   width: 25px;
 }
 
+.highlight-content li:last-child { border-bottom: 0; }
+
+/* Footer gelap dengan efek kaca dan padding vertikal. */
 footer { background: rgba(16,33,58,.88); color: #94a3b8; padding: 38px 0; backdrop-filter: blur(8px); }
+
+/* Menata isi footer menjadi area merek dan hak cipta. */
 footer .container { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+
+/* Menonjolkan nama merek pada footer. */
 .footer-brand { color: #fff; }
+
+/* Mengubah warna ikon merek pada footer. */
 .footer-brand svg { color: #60a5fa; }
+
+/* Menempatkan deskripsi footer pada kolom pertama. */
 footer p { grid-column: 1; margin: 8px 0 0; }
+
+/* Menata tautan kontak secara fleksibel dan berjajar. */
 .footer-contact { grid-column: 1; display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; }
+
+/* Mengatur tampilan tautan kontak beserta transisi warnanya. */
 .footer-contact a { display: inline-flex; align-items: center; gap: 7px; color: #e2e8f0; font-size: 14px; transition: color .2s ease; }
+
+/* Mengubah warna tautan kontak saat hover. */
 .footer-contact a:hover { color: #93c5fd; }
+
+/* Menetapkan warna hijau pada ikon kontak tertentu. */
 .footer-contact svg { color: #4ade80; }
+
+/* Membentuk ikon Instagram sederhana dengan garis berwarna. */
 .instagram-icon { width: 18px; height: 18px; display: grid; place-items: center; border: 1.5px solid #c4b5fd; border-radius: 5px; color: #c4b5fd; font-size: 9px; font-weight: 700; }
+
+/* Menempatkan teks hak cipta di kolom kanan footer. */
 footer small { grid-column: 2; grid-row: 1 / 4; }
 
+/* Halaman pemesanan memiliki latar lembut dan tinggi minimum layar. */
 .booking-page { min-height: 100vh; background: var(--soft); }
+
+/* Header pemesanan berisi navigasi kembali ke halaman sebelumnya. */
 .booking-header { height: 74px; background: #fff; border-bottom: 1px solid var(--line); }
+
+/* Isi header pemesanan disejajarkan secara horizontal. */
 .booking-header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+/* Tautan kembali dengan ikon dan warna yang dapat berubah saat hover. */
 .booking-back { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--gray); font-weight: 600; }
+
+/* Mengubah warna tombol kembali saat diarahkan pointer. */
 .booking-back:hover { color: var(--blue); }
+
+/* Membagi halaman pemesanan menjadi formulir dan ringkasan pesanan. */
 .booking-layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 56px; padding-top: 65px; padding-bottom: 80px; align-items: start; }
+
+/* Mengatur ukuran judul pada bagian formulir pemesanan. */
 .booking-form-section h1 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -2px; margin: 9px 0; }
+
+/* Memberi jarak dan tinggi baris pada teks pengantar formulir. */
 .booking-intro { line-height: 1.7; margin-bottom: 28px; }
+
+/* Menata semua kontrol formulir dalam satu kolom. */
 .booking-form { display: grid; gap: 19px; max-width: 580px; }
+
+/* Setiap label memuat nama field dan kontrol input di bawahnya. */
 .booking-form > label { display: grid; gap: 8px; color: var(--navy); font-size: 14px; font-weight: 700; }
+
+/* Menyamakan tampilan input dan dropdown pada formulir. */
 .booking-form input, .booking-form select { width: 100%; height: 48px; border: 1px solid #d7e0eb; border-radius: 7px; background: #fff; padding: 0 13px; color: var(--navy); outline: none; }
+
+/* Menambahkan fokus biru saat field sedang dipilih. */
 .booking-form input:focus, .booking-form select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+/* Wadah input yang memiliki ikon di sisi kiri. */
 .input-with-icon { position: relative; display: flex; align-items: center; }
+
+/* Menempatkan ikon secara absolut di dalam input. */
 .input-with-icon svg { position: absolute; left: 13px; color: var(--blue); pointer-events: none; }
+
+/* Memberi ruang kiri pada input agar teks tidak menimpa ikon. */
 .input-with-icon input, .input-with-icon select { padding-left: 42px; }
+
+/* Memberi jarak atas pada tombol kirim formulir. */
 .booking-submit { margin-top: 5px; }
+
+/* Kartu ringkasan pesanan dengan bingkai dan bayangan lembut. */
 .booking-summary { overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: #fff; box-shadow: 0 14px 35px rgba(15,33,58,.06); }
+
+/* Membatasi tinggi gambar pada ringkasan pesanan. */
 .booking-summary > img { height: 210px; }
+
+/* Mengatur padding konten ringkasan. */
 .summary-content { padding: 22px; }
+
+/* Mengatur ukuran judul paket pada ringkasan. */
 .summary-content h2 { margin: 7px 0; font-size: 23px; }
+
+/* Menyusun lokasi ringkasan beserta ikon secara horizontal. */
 .summary-content > p { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+/* Memberi warna biru pada ikon lokasi ringkasan. */
 .summary-content > p svg { color: var(--blue); }
+
+/* Menampilkan rincian harga dan jumlah secara terpisah dalam satu baris. */
 .summary-price { display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); color: var(--gray); font-size: 14px; }
+
+/* Menonjolkan nilai harga pada ringkasan. */
 .summary-price strong { color: var(--navy); }
+
+/* Mengatur warna teks informasi tambahan harga. */
 .summary-price small { color: var(--gray); font-weight: 400; }
+
+/* Menampilkan total pembayaran dengan teks tebal. */
 .total-price { margin-top: 4px; font-weight: 700; }
+
+/* Panel konfirmasi yang muncul setelah pemesanan berhasil. */
 .booking-success { max-width: 500px; padding: 38px 28px; margin-top: 30px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+
+/* Lingkaran hijau berisi ikon status keberhasilan. */
 .success-icon { width: 54px; height: 54px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 50%; background: #dcfce7; color: #15803d; }
+
+/* Menghapus margin atas judul konfirmasi. */
 .booking-success h2 { margin: 0 0 8px; }
+
+/* Mengatur paragraf konfirmasi dan jaraknya dari tombol aksi. */
 .booking-success p { line-height: 1.7; margin-bottom: 22px; }
 
+/* Pesan kesalahan saat pesanan tidak dapat disimpan di browser. */
+.booking-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Penyesuaian tata letak untuk tablet dan perangkat mobile. */
 @media (max-width: 800px) {
+  /* Menampilkan tombol menu pada layar kecil. */
   .menu-button { display: block; }
+
+  /* Membuat daftar navigasi mobile menjadi panel dropdown. */
   .nav-links {
     display: none;
     position: absolute;
@@ -348,40 +596,109 @@ footer small { grid-column: 2; grid-row: 1 / 4; }
     gap: 0;
     box-shadow: 0 16px 35px rgba(15,33,58,.12);
   }
+
+  /* Membuka panel navigasi saat kelas open ditambahkan. */
   .nav-links.open { display: flex; }
+
+  /* Mengecilkan ruang vertikal tautan navigasi mobile. */
   .nav-links a { padding: 13px 0; }
+
+  /* Menghilangkan garis bawah animasi pada navigasi mobile. */
   .nav-links a::after { display: none; }
+
+  /* Menjaga hero tetap cukup tinggi pada layar mobile. */
   .hero { min-height: max(650px, calc(100vh - 74px)); min-height: max(650px, calc(100svh - 74px)); }
+
+  /* Memastikan gambar hero memenuhi area. */
   .hero-image { height: 100%; }
+
+  /* Menyesuaikan lebar dan padding konten hero. */
   .hero-content { width: min(100% - 40px, 1120px); padding: 45px 0 52px; }
+
+  /* Mengurangi padding panel hero pada layar kecil. */
   .hero-panel { padding: 28px; }
+
+  /* Mengubah layout pemesanan menjadi satu kolom. */
   .booking-layout { grid-template-columns: 1fr; gap: 28px; padding-top: 42px; }
+
+  /* Membatasi lebar ringkasan pemesanan pada layar mobile. */
   .booking-summary { max-width: 580px; }
+
+  /* Mengubah heading dan sorotan menjadi tata letak satu kolom. */
   .section-heading, .highlight-grid { display: grid; grid-template-columns: 1fr; }
+
+  /* Mengurangi padding area informasi pada layar kecil. */
   .info-section { padding: 28px 20px; margin: 30px auto; }
+
+  /* Mengurangi padding grid sorotan. */
   .highlight-grid { padding: 18px; }
+
+  /* Menumpuk kartu fitur menjadi satu kolom. */
   .feature-grid { grid-template-columns: 1fr; }
+
+  /* Mengurangi tinggi minimum kartu fitur pada layar mobile. */
   .feature-card { min-height: 160px; }
+
+  /* Mengurangi tinggi gambar sorotan. */
   .highlight-image { height: 330px; }
+
+  /* Memindahkan konten sorotan di bawah gambar. */
   .highlight-content { padding: 38px 0 0; }
 }
+
+/* Penyesuaian khusus untuk layar ponsel yang sangat kecil. */
 @media (max-width: 480px) {
+  /* Mengurangi lebar samping wadah konten. */
   .container { width: calc(100% - 32px); }
+
+  /* Mempertahankan tinggi minimum hero pada layar ponsel. */
   .hero { min-height: max(650px, calc(100vh - 74px)); min-height: max(650px, calc(100svh - 74px)); }
+
+  /* Menengahkan posisi potongan gambar hero. */
   .hero-image img { object-position: center; }
-  .hero h1 { font-size: 44px; }
+
+  /* Mengecilkan judul hero agar muat di layar sempit. */
+  .hero h1 { font-size: 40px; letter-spacing: -2.2px; }
+
+  /* Mengurangi padding panel hero pada layar ponsel. */
   .hero-panel { padding: 23px 18px; }
+
+  /* Menumpuk tombol aksi agar memenuhi lebar layar. */
   .hero-actions { width: 100%; flex-direction: column; }
+
+  /* Membuat setiap tombol aksi memiliki lebar penuh. */
   .hero-actions .primary-button, .hero-actions .outline-button { width: 100%; }
+
+  /* Mengurangi jarak atas penilaian hero. */
   .hero-rating { margin-top: 22px; }
+
+  /* Menyesuaikan jarak elemen pada header pemesanan. */
   .booking-header-inner { gap: 10px; }
+
+  /* Menyembunyikan teks tombol kembali pada layar kecil. */
   .booking-back { font-size: 0; }
+
+  /* Memperbesar ikon tombol kembali agar mudah disentuh. */
   .booking-back svg { width: 21px; height: 21px; }
+
+  /* Mengurangi jarak atas tata letak pemesanan. */
   .booking-layout { padding-top: 32px; }
+
+  /* Mengecilkan padding dan margin bagian informasi. */
   .info-section { padding: 24px 16px; margin: 24px auto; }
+
+  /* Mengurangi padding vertikal bagian sorotan. */
   .highlight-section { padding: 28px 0; }
+
+  /* Meratakan heading di bagian atas pada layar ponsel. */
   .section-heading { align-items: start; }
+
+  /* Menambahkan jarak atas pada deskripsi heading. */
   .section-heading > p { margin-top: 15px; }
+
+  /* Mengubah footer menjadi satu kolom. */
   footer .container { grid-template-columns: 1fr; }
+
+  /* Memindahkan teks hak cipta ke bawah konten footer. */
   footer small { grid-column: 1; grid-row: auto; margin-top: 18px; }
 }
